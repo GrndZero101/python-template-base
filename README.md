@@ -49,8 +49,8 @@ uv run pytest
 git switch -c feat/first-thing                    # never work on main
 ```
 
-CI generates projects and runs their gate and tests on Windows, but the Windows install steps
-above have not yet been walked through end to end on a fresh machine.
+CI generates projects and runs their gate and tests on Windows. The Windows steps above, copier's
+prompts included, have been walked on Windows native, but not on a machine starting with no git.
 
 ## Prerequisites
 
@@ -58,8 +58,8 @@ above have not yet been walked through end to end on a fresh machine.
 [the standalone installer](https://docs.astral.sh/uv/getting-started/installation/), so that
 `uv self update` works; then copier and prek as uv tools. From a clone of this repo, the setup
 helper does all of it. The shim is a POSIX `sh` script, for Linux, macOS and WSL. On Windows
-native, install the tools as the Quickstart does. The script behind the shim runs there on its own:
-`uv run bootstrap.py doctor` works, and `setup` has not been tried there yet.
+native, the script behind the shim runs on its own, from PowerShell in a clone, once uv is
+installed as the Quickstart does: `uv run bootstrap.py setup`, and the same for `doctor` and `new`.
 
 ```bash
 sh bootstrap.sh setup           # install or upgrade copier and prek, write copier's settings
