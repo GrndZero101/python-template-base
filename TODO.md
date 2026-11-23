@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 31 tasks · 4 done · 0 doing · 7 blocked
+> 31 tasks · 4 done · 1 doing · 7 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -11,7 +11,7 @@
 
 ## M-0002 Windows native: the first real project's untried paths (0/2)
 
-- [ ] T-0005 Walk the setup's untried parts on Windows native
+- [ ] T-0005 Walk the setup's untried parts on Windows native — **doing**
 - [ ] T-0006 DebugMCP on Windows native
 
 ## M-0003 Brownfield adoption: what issue #1's web app shows (0/3)
