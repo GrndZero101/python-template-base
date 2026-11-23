@@ -348,7 +348,8 @@ def new(probe: Probe, destination: Path, *, template: str, copier_args: list[str
         logger.error("%s is already there and not an empty directory; name a new one", destination)
         return False
     command = ["copier", "copy", "--trust", *copier_args, template, str(destination)]
-    returncode = probe.attach(command)
+    # Without the helper's VIRTUAL_ENV: copier's tasks run uv sync and the hooks in the project.
+    returncode = probe.attach(command, _project_env(probe))
     if returncode != 0:
         logger.error("copier copy exited %d; its error is above", returncode)
         return False
