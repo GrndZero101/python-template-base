@@ -111,5 +111,9 @@ ADRs D-0001 on.
   copier's interactive prompts both directly and through `bootstrap.py new` (stdout sent to stderr
   does not trip prompt_toolkit), and `install.ps1` into a scratch `UV_INSTALL_DIR`, whose uv can
   `self update`. Still not walked: a machine with no git, and the installer's PATH change.
+- DebugMCP walked on 2026-11-23 (T-0006): the `cmd /c` registration, both adapters through `uv`,
+  and `debug_module.py` all work, driven by a headless `claude -p`. Register from PowerShell:
+  Git Bash rewrites `/c` to `C:/` (write `//c` there). New MCP tools appear only after a restart,
+  so a session drives `debugmcp serve --stdio` over JSON-RPC itself, or runs `claude -p`.
 - The hooks run in real interactive sessions on Windows: gdt's field reports came from them, and
   its first `copier update` (2026-10-21) proved the gate's pause on conflict markers.
