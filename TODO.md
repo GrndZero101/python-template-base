@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 32 tasks · 4 done · 2 doing · 7 blocked
+> 32 tasks · 5 done · 1 doing · 7 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -9,10 +9,10 @@
 - [ ] T-0004 Find out why Windows CI takes ten times Linux's time
 - [x] T-0024 Share one default generation across the CLI suite's read-only tests — done 2026-11-23, 5af9931
 
-## M-0002 Windows native: the first real project's untried paths (0/3)
+## M-0002 Windows native: the first real project's untried paths (1/3)
 
 - [ ] T-0005 Walk the setup's untried parts on Windows native — **doing**
-- [ ] T-0006 DebugMCP on Windows native — **doing**
+- [x] T-0006 DebugMCP on Windows native — done 2026-11-23, a1d4bbe
 - [ ] T-0025 Keep copier's questions to one terminal line
 
 ## M-0003 Brownfield adoption: what issue #1's web app shows (0/3)
