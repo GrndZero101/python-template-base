@@ -1,13 +1,13 @@
 # Plan board — python-template-base
 
-> 31 tasks · 3 done · 0 doing · 7 blocked
+> 31 tasks · 4 done · 0 doing · 7 blocked
 
-## M-0001 Faster suites for local loops (2/4)
+## M-0001 Faster suites for local loops (3/4)
 
 - [x] T-0002 Check the CLI suite is safe to run under pytest-xdist — done 2026-11-22
 - [x] T-0003 Run the CLI repo's suite on pytest-xdist, timed against the 9 minutes — done 2026-11-22, bc1cf83
 - [ ] T-0004 Find out why Windows CI takes ten times Linux's time
-- [ ] T-0024 Share one default generation across the CLI suite's read-only tests
+- [x] T-0024 Share one default generation across the CLI suite's read-only tests — done 2026-11-23, 5af9931
 
 ## M-0002 Windows native: the first real project's untried paths (0/2)
 
