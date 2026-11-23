@@ -367,6 +367,17 @@ def test_new_copies_the_cli_template_into_a_new_directory(tmp_path: Path) -> Non
     assert machine.ran[-1] == _copy(destination)
 
 
+def test_new_runs_copier_without_the_helpers_virtual_env(tmp_path: Path) -> None:
+    machine = _ready_machine()
+    destination = tmp_path / "my-project"
+    machine.answers[_copy(destination)] = (0, "")
+    probe = dataclasses.replace(
+        _probe(machine, tmp_path), env={"VIRTUAL_ENV": "/helper/env", "HOME": str(tmp_path)}
+    )
+    assert new(probe, destination, template=CLI_TEMPLATE, copier_args=[])
+    assert machine.envs[_copy(destination)] == {"HOME": str(tmp_path)}
+
+
 def test_new_accepts_an_existing_empty_directory(tmp_path: Path) -> None:
     machine = _ready_machine()
     machine.answers[_copy(tmp_path)] = (0, "")
