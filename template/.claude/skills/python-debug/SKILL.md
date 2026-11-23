@@ -24,7 +24,9 @@ claude mcp add --scope user debugmcp-cli -- debugmcp serve --stdio
 ```
 
 On native Windows, wrap the command: `claude mcp add --scope user debugmcp-cli -- cmd /c debugmcp
-serve --stdio`. Restart Claude Code afterwards.
+serve --stdio`, from PowerShell or `cmd`. Git Bash, the shell behind Claude Code's Bash tool,
+rewrites `/c` to `C:/`, and the entry then opens an interactive `cmd` instead of the server;
+there, write `//c`. Restart Claude Code afterwards.
 
 Register it as **`debugmcp-cli`**, not `debugmcp`. The DebugMCP VS Code extension's server takes
 `debugmcp`, so on a machine with both, one of them silently ends up under some other name. Tool
