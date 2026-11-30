@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 41 tasks · 2 done · 1 doing · 8 blocked
+> 41 tasks · 3 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (1/4)
 
@@ -46,10 +46,10 @@
 - [ ] T-0022 Verify the Textual console by hand
 - [ ] T-0023 The DebugMCP VS Code extension — blocked: Deferred by the author's choice.
 
-## M-0008 Template improvements from the 2026-12-01 downstream review (0/9)
+## M-0008 Template improvements from the 2026-12-01 downstream review (1/9)
 
-- [ ] T-0025 Ignore PERF401 and PERF403 — **doing** · verify: `grep -q 'manual-list-comprehension' template/ruff-base.toml && grep -q 'manual-dict-comprehension' template/ruff-base.toml && grep -q 'manual-list-comprehension' pyproject.toml`
-- [ ] T-0026 Import tests with --import-mode=importlib in generated projects — waiting on T-0025
+- [x] T-0025 Ignore PERF401 and PERF403 — done 2026-11-30, ec6c9bb
+- [ ] T-0026 Import tests with --import-mode=importlib in generated projects
 - [ ] T-0027 Run a generated project's tests in parallel by default — waiting on T-0026
 - [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — waiting on T-0027
 - [ ] T-0029 Sanction command groups in the typer skill — waiting on T-0028
