@@ -93,6 +93,9 @@ ADRs D-0001 on.
 
 - ruff at py314 rewrites `except (A, B):` to `except A, B:`, a syntax error at a 3.12 floor. Code
   that must survive `ruff --fix` at every floor uses one `except` per type.
+- A rule added to `ruff-base.toml`'s `ignore` turns every `# noqa: <rule>` shipped under it into
+  RUF100, which `--fix` strips and so fails the gate. The base's suite never sees the CLI's
+  references: run the CLI suite before merging a ruff change (T-0025 broke `status.py` that way).
 - `pytest.raises(match=)` is a regex: `re.escape` a Windows path's `repr()`.
 - rumdl 0.3.5 added MD076; both repos use `reflow = true`, and `prek run rumdl-fmt --all-files`
   rewraps. Under the CLI layer reflow rewraps files `rumdl check` passes, so shipped markdown is
