@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 41 tasks · 4 done · 0 doing · 8 blocked
+> 41 tasks · 4 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (1/4)
 
@@ -50,7 +50,7 @@
 
 - [x] T-0025 Ignore PERF401 and PERF403 — done 2026-11-30, ec6c9bb
 - [x] T-0026 Import tests with --import-mode=importlib in generated projects — done 2026-11-30, bf34f2f
-- [ ] T-0027 Run a generated project's tests in parallel by default
+- [ ] T-0027 Run a generated project's tests in parallel by default — **doing** · verify: `grep -q 'pytest-xdist' template/pyproject.toml.jinja && grep -q 'worksteal' template/pyproject.toml.jinja && grep -q 'worksteal' ../python-template-cli-typer/template/pyproject.toml.jinja && grep -q 'IN_PROCESS' template/tools/debug_pytest.py`
 - [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — waiting on T-0027
 - [ ] T-0029 Sanction command groups in the typer skill — waiting on T-0028
 - [ ] T-0030 One emit in output.py for the table-or-machine-format switch — waiting on T-0029
