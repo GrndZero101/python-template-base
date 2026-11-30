@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 41 tasks · 2 done · 0 doing · 8 blocked
+> 41 tasks · 2 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (1/4)
 
@@ -48,7 +48,7 @@
 
 ## M-0008 Template improvements from the 2026-12-01 downstream review (0/9)
 
-- [ ] T-0025 Ignore PERF401 and PERF403
+- [ ] T-0025 Ignore PERF401 and PERF403 — **doing** · verify: `grep -q 'manual-list-comprehension' template/ruff-base.toml && grep -q 'manual-dict-comprehension' template/ruff-base.toml && grep -q 'manual-list-comprehension' pyproject.toml`
 - [ ] T-0026 Import tests with --import-mode=importlib in generated projects — waiting on T-0025
 - [ ] T-0027 Run a generated project's tests in parallel by default — waiting on T-0026
 - [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — waiting on T-0027
