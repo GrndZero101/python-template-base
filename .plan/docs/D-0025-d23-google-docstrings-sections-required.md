@@ -1,0 +1,44 @@
+---
+id: D-0025
+title: 'D23: Google docstrings, sections required'
+kind: adr
+status: approved
+tasks:
+- M-0008
+- T-0031
+- T-0032
+created_at: '2026-11-30T22:16:31Z'
+updated_at: '2026-11-30T22:17:39Z'
+---
+
+Decided 2026-12-01 by the author, who chose "sections required" over "format only".
+
+Docstrings are Google style, and a public function documents its parameters, return value and
+exceptions in `Args:`, `Returns:` and `Raises:` sections. Private `_helper` functions and tests
+are outside the rule. A typer command is exempt: its docstring is its `--help` text, and its
+parameters are documented by `help=`.
+
+Why: sections give documentation generators (mkdocstrings, Sphinx's napoleon, pdoc) parameter,
+return and exception tables where prose gives them a summary, and `Raises:` tells a caller what to
+catch without reading the body. The gain is in developer docs: a CLI's user-facing reference comes
+from typer's `help=` strings.
+
+How it is enforced (ruff 0.17.6, probed 2026-12-01):
+
+- `[lint.pydocstyle] convention = "google"` in `ruff-base.toml`. It drops `D401`, which is
+  re-selected by code: every docstring today is imperative.
+- `D417` only completes an `Args:` section that exists. ruff has no rule that demands one, so
+  `tools/check_conventions.py` gains a rule for a public function with parameters and no `Args:`.
+- The preview rules `DOC102`, `DOC201`, `DOC202`, `DOC402`, `DOC403`, `DOC501` and `DOC502`,
+  selected by code. `DOC201` skips a docstring that starts with "Return"; whether that exemption
+  is acceptable is settled in the task. `DOC501` fires on every documented function that raises.
+
+What it costs, counted on 2026-12-01: 0 of 1,137 functions downstream have a section today. Public
+functions with parameters and no `Args:`: taskplan 410 (56 of them commands), tlc 215 (24), the
+canary 30 (1), the CLI template's `src/` and references 43 (6). About 350 rewrites in taskplan and
+190 in tlc, an estimated 15 to 18% more lines in `src/`, paid again in tokens on every re-read.
+That one-off is each project's own branch after its update; the recipe is a task.
+
+The base and the CLI template land together: the base's rules gate the CLI layer's code in every
+generated project. The `D101` `D102` `D103` row in `template/CLAUDE.md` is corrected with it: the
+whole `D` family has been selected all along.

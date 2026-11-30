@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 31 tasks · 2 done · 0 doing · 7 blocked
+> 41 tasks · 2 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (1/4)
 
@@ -46,6 +46,18 @@
 - [ ] T-0022 Verify the Textual console by hand
 - [ ] T-0023 The DebugMCP VS Code extension — blocked: Deferred by the author's choice.
 
+## M-0008 Template improvements from the 2026-12-01 downstream review (0/9)
+
+- [ ] T-0025 Ignore PERF401 and PERF403
+- [ ] T-0026 Import tests with --import-mode=importlib in generated projects — waiting on T-0025
+- [ ] T-0027 Run a generated project's tests in parallel by default — waiting on T-0026
+- [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — waiting on T-0027
+- [ ] T-0029 Sanction command groups in the typer skill — waiting on T-0028
+- [ ] T-0030 One emit in output.py for the table-or-machine-format switch — waiting on T-0029
+- [ ] T-0031 Google docstrings with required sections, in both templates — waiting on T-0030
+- [ ] T-0032 Update the canary and write the docstring migration recipe — waiting on T-0031
+- [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
+
 ## Other tasks
 
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
@@ -59,3 +71,4 @@
 - T-0012: Waiting for a spec run that shows a model fumbling 'Recipe: add a setting'.
 - T-0016: D5 is open: stay untagged until the canary settles; the author decides when.
 - T-0023: Deferred by the author's choice.
+- T-0033: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
