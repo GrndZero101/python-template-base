@@ -30,13 +30,22 @@ How it is enforced (ruff 0.17.6, probed 2026-12-01):
 - `D417` only completes an `Args:` section that exists. ruff has no rule that demands one, so
   `tools/check_conventions.py` gains a rule for a public function with parameters and no `Args:`.
 - The preview rules `DOC102`, `DOC201`, `DOC202`, `DOC402`, `DOC403`, `DOC501` and `DOC502`,
-  selected by code. `DOC201` skips a docstring that starts with "Return"; whether that exemption
-  is acceptable is settled in the task. `DOC501` fires on every documented function that raises.
+  selected by code. `DOC501` fires on every documented function that raises.
+- **`Returns:` is demanded everywhere** (the author, 2026-12-01). `DOC201` skips a docstring that
+  starts with "Return", which most here do, and the Google guide allows that omission. The author
+  chose uniformity over it: a doc generator then renders a "Returns" row for every function, not
+  for some. So the conventions rule also flags a public function that returns a value and has no
+  `Returns:`, whatever its first word. A `Returns:` section then repeats a "Return ..." summary;
+  that duplication is accepted. `Yields:` on a generator follows the same rule, by the same
+  reasoning; that reading is the recording session's, not something the author was asked.
 
 What it costs, counted on 2026-12-01: 0 of 1,137 functions downstream have a section today. Public
 functions with parameters and no `Args:`: taskplan 410 (56 of them commands), tlc 215 (24), the
 canary 30 (1), the CLI template's `src/` and references 43 (6). About 350 rewrites in taskplan and
 190 in tlc, an estimated 15 to 18% more lines in `src/`, paid again in tokens on every re-read.
+Public functions that return a value, each now needing `Returns:`: taskplan 354, tlc 187, the
+canary 23, the CLI template 30; most are the same functions, so the rewrite count barely moves and
+the line count grows by about three per function beyond that estimate.
 That one-off is each project's own branch after its update; the recipe is a task.
 
 The base and the CLI template land together: the base's rules gate the CLI layer's code in every
