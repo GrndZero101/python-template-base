@@ -52,7 +52,9 @@ exclude = [".claude"]  # see extend-exclude in ruff-base.toml
 extra-paths = ["tools"]
 
 [tool.pytest.ini_options]
-addopts = "-x --tb=short"
+# importlib: a test in tests/ may share a basename with one in tools/tests/ (test_gate.py, say),
+# which the default mode forbids with no __init__.py; and sys.path is left alone. Not for speed.
+addopts = "-x --tb=short --import-mode=importlib"
 strict_config = true                # a typo in this section is an error, not a silent no-op
 strict_markers = true               # an unregistered marker is an error, not a new marker
 strict_xfail = true                 # an xfail that starts passing fails, so it gets removed
