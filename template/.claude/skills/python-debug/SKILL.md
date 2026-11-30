@@ -58,6 +58,11 @@ outside a `src/` package — runs by path, as `python <file>` would.
 stop inside a command, debug the **test** that invokes it with the arguments you need, through the
 `pytest` adapter; write that test first if it does not exist.
 
+**Tests run in parallel by default** (`-n auto` in addopts), in xdist worker processes no debugger
+attaches to. The `pytest` adapter and the VS Code pytest launches pass `-n 0` to keep them
+in-process; so must any pytest you run by hand to stop in, `--pdb` included:
+`uv run pytest -n 0 --pdb <test file>`.
+
 Always pass `workingDirectory` as the **project root**. The CLI reads `.debugmcp.json` from that
 directory and resolves `${workspaceFolder}` to it, so a subdirectory finds no adapters and a wrong
 `program` path.

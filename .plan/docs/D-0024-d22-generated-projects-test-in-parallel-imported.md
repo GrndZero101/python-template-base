@@ -27,6 +27,11 @@ psutil makes `auto` count physical cores, since SMT threads measured slower. Wor
 small suite is still unmeasured: the task measures a fresh scaffold serial against parallel, on
 Linux and Windows, and keeps the default only if the small suite loses under about two seconds.
 
+Measured 2026-12-01 (T-0027's notes), a fresh CLI scaffold of 281 tests, wall clock: on Linux with
+12 cores, 1.6 s serial and 1.45 s parallel; on GitHub's 2-core runners, Linux 2.05 s against 2.0 s
+and Windows 16.5 s against 12.5 s. Parallel never loses, and wins most on Windows, so `-n auto
+--dist worksteal` ships on.
+
 Why importlib: not speed. Under the default `prepend` mode with no `__init__.py`, two test files
 may not share a basename, and the base ships ten in `tools/tests/` (`test_gate.py`,
 `test_stop_gate.py`, ...) that a project's `tests/` therefore cannot use; taskplan has
