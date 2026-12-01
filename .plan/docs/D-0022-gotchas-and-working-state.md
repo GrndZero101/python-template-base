@@ -52,6 +52,9 @@ ADRs D-0001 on.
   the pushed side's `.plan/*.jsonl` and `TODO.md`, and replay the other through `tp` under new ids.
 - Running two generation suites at once has failed a test that passed alone. Run suites one at a
   time before reading a failure as real.
+- Finish the CLI repo with `BASE_TEMPLATE_DIR` set, even when the base is already merged: without
+  it the commit's suite clones the base from GitHub in every xdist worker, and one clone failed
+  `test_the_licence_follows_the_answers` with git's "unable to update local ref" (2026-12-02).
 
 ## copier
 

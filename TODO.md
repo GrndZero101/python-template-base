@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 44 tasks · 8 done · 2 doing · 8 blocked
+> 44 tasks · 9 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -47,13 +47,13 @@
 - [ ] T-0022 Verify the Textual console by hand
 - [ ] T-0023 The DebugMCP VS Code extension — blocked: Deferred by the author's choice.
 
-## M-0008 Template improvements from the 2026-12-01 downstream review (3/9)
+## M-0008 Template improvements from the 2026-12-01 downstream review (4/9)
 
 - [x] T-0025 Ignore PERF401 and PERF403 — done 2026-11-30, ec6c9bb
 - [x] T-0026 Import tests with --import-mode=importlib in generated projects — done 2026-11-30, bf34f2f
 - [x] T-0027 Run a generated project's tests in parallel by default — done 2026-11-30, 86c3892
-- [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — **doing** · verify: `ls ../python-template-cli-typer/template/src/*/errors.py >/dev/null && grep -q 'PARTIAL' ../python-template-cli-typer/template/.claude/skills/python-cli-typer/reference/status.py && grep -Eq '^\| 3 \|' template/.claude/skills/python-cli/SKILL.md`
-- [ ] T-0029 Sanction command groups in the typer skill — waiting on T-0028
+- [x] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — done 2026-12-01, 580b0ee
+- [ ] T-0029 Sanction command groups in the typer skill
 - [ ] T-0030 One emit in output.py for the table-or-machine-format switch — waiting on T-0029
 - [ ] T-0031 Google docstrings with required sections, in both templates — waiting on T-0030
 - [ ] T-0032 Update the canary and write the docstring migration recipe — waiting on T-0031
