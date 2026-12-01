@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 32 tasks · 5 done · 1 doing · 7 blocked
+> 34 tasks · 5 done · 1 doing · 7 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -50,6 +50,8 @@
 ## Other tasks
 
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
+- [ ] T-0026 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off
+- [ ] T-0027 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0026
 
 ## Blockers
 
