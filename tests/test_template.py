@@ -101,6 +101,7 @@ def _assert_pyproject_serves_the_base(pyproject: Path) -> None:
     assert replacing == [], f"{replacing} would replace the base's list; use `extend-*`"
     dev = _requirement_names(config["dependency-groups"]["dev"])
     assert {"pytest", "debugpy"} <= dev, "the hooks run pytest and .debugmcp.json launches debugpy"
+    assert "pytest-xdist" in dev, "tools/debug_pytest.py and the VS Code launches pass `-n 0`"
 
 
 def _generate_base(copie: Copie) -> Path:
@@ -248,6 +249,45 @@ def test_uv_script_reference_passes_the_gate_where_the_recipe_puts_it(copie: Cop
     report = f"{broken.stdout}\n{broken.stderr}"
     assert broken.returncode != 0, "a type error in a uv script passed the gate"
     assert str(Path("scripts") / SCRIPT_NAME) in report, report
+
+
+# A product test named like a shipped hook test, and a helper module shared the way the typer
+# skill prescribes. Under pytest's default `prepend` import mode, with no `__init__.py`, the two
+# `test_gate.py` files are both the module `test_gate`, and collection stops on the second.
+CLASHING_TEST = '''"""A product test that shares a basename with tools/tests/test_gate.py."""
+
+from tests.cli.support import answer
+
+
+def test_a_shared_helper_resolves() -> None:
+    """Import a helper from tests/<area>/support.py."""
+    assert answer() == 42
+'''
+SUPPORT_MODULE = '''"""A helper several test modules share."""
+
+
+def answer() -> int:
+    """Return the answer the clashing test expects."""
+    return 42
+'''
+
+
+@requires_uv
+@requires_prek
+def test_a_test_may_share_a_basename_with_a_hook_test(copie: Copie) -> None:
+    """`--import-mode=importlib` frees a project's tests/ from tools/tests/'s ten basenames (D22).
+
+    The same test proves `from tests.<area>.support import ...` still resolves, for pytest and ty.
+    """
+    project = _generate_base(copie)
+    assert (project / "tools" / "tests" / "test_gate.py").is_file(), "pick another shipped name"
+    support = project / "tests" / "cli"
+    support.mkdir(parents=True)
+    (support / "support.py").write_text(SUPPORT_MODULE, encoding="utf-8")
+    (project / "tests" / "test_gate.py").write_text(CLASHING_TEST, encoding="utf-8")
+    _gate_and_test(project)
+    collected = _run([*TESTS, "--collect-only"], project)
+    assert "test_a_shared_helper_resolves" in collected.stdout, collected.stdout
 
 
 @requires_uv

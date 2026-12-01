@@ -46,6 +46,10 @@ ADRs D-0001 on.
 - Windows CI is opt-in (`gh workflow run ci.yml --ref <branch> -f windows=true`). Warm times on
   2026-10-16 with the CLI suite: Ubuntu 1m26, macOS 4m10, Windows 14m23. `ubuntu-latest` is Ubuntu
   26.04 and has passed (2026-11-22).
+- Two clones worked from the same `main` for a week (2026-11-23 to 12-01), unpushed on one side:
+  both stores minted T-0025 to T-0027 for different tasks, and one re-queued T-0003, already done.
+  Push at every checkpoint, and `git fetch` before `tp next`. To reconcile, merge on a branch, take
+  the pushed side's `.plan/*.jsonl` and `TODO.md`, and replay the other through `tp` under new ids.
 - Running two generation suites at once has failed a test that passed alone. Run suites one at a
   time before reading a failure as real.
 
@@ -93,6 +97,9 @@ ADRs D-0001 on.
 
 - ruff at py314 rewrites `except (A, B):` to `except A, B:`, a syntax error at a 3.12 floor. Code
   that must survive `ruff --fix` at every floor uses one `except` per type.
+- A rule added to `ruff-base.toml`'s `ignore` turns every `# noqa: <rule>` shipped under it into
+  RUF100, which `--fix` strips and so fails the gate. The base's suite never sees the CLI's
+  references: run the CLI suite before merging a ruff change (T-0025 broke `status.py` that way).
 - `pytest.raises(match=)` is a regex: `re.escape` a Windows path's `repr()`.
 - rumdl 0.3.5 added MD076; both repos use `reflow = true`, and `prek run rumdl-fmt --all-files`
   rewraps. Under the CLI layer reflow rewraps files `rumdl check` passes, so shipped markdown is
