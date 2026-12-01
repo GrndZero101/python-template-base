@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 44 tasks · 9 done · 1 doing · 8 blocked
+> 44 tasks · 10 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -47,14 +47,14 @@
 - [ ] T-0022 Verify the Textual console by hand
 - [ ] T-0023 The DebugMCP VS Code extension — blocked: Deferred by the author's choice.
 
-## M-0008 Template improvements from the 2026-12-01 downstream review (4/9)
+## M-0008 Template improvements from the 2026-12-01 downstream review (5/9)
 
 - [x] T-0025 Ignore PERF401 and PERF403 — done 2026-11-30, ec6c9bb
 - [x] T-0026 Import tests with --import-mode=importlib in generated projects — done 2026-11-30, bf34f2f
 - [x] T-0027 Run a generated project's tests in parallel by default — done 2026-11-30, 86c3892
 - [x] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — done 2026-12-01, 580b0ee
-- [ ] T-0029 Sanction command groups in the typer skill
-- [ ] T-0030 One emit in output.py for the table-or-machine-format switch — waiting on T-0029
+- [x] T-0029 Sanction command groups in the typer skill — done 2026-12-01, 6bb0839
+- [ ] T-0030 One emit in output.py for the table-or-machine-format switch
 - [ ] T-0031 Google docstrings with required sections, in both templates — waiting on T-0030
 - [ ] T-0032 Update the canary and write the docstring migration recipe — waiting on T-0031
 - [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
