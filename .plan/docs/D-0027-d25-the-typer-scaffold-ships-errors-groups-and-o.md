@@ -9,8 +9,9 @@ tasks:
 - T-0029
 - T-0030
 - T-0033
+- T-0037
 created_at: '2026-11-30T22:16:31Z'
-updated_at: '2026-11-30T22:17:39Z'
+updated_at: '2026-12-01T21:33:19Z'
 ---
 
 Decided 2026-12-01, from what taskplan and tlc each built for themselves.

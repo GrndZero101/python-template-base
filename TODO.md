@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 44 tasks · 10 done · 1 doing · 8 blocked
+> 45 tasks · 10 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -64,6 +64,7 @@
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
 - [ ] T-0035 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off
 - [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
+- [ ] T-0037 Port the canary's weather command to CliError
 
 ## Blockers
 

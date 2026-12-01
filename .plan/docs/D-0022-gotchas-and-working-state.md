@@ -23,8 +23,8 @@ ADRs D-0001 on.
   GitHub. It has no `tools/` and no hooks of its own, by decision, and no `.claude/`: the base's
   hooks skip a file in a sibling repo (`owning_repo` in `hook_payload.py`), so edits there are
   ungated until commit. Its `CLAUDE.md` is not loaded for an added directory: read it first.
-- **The canary**: `GrndZero101/python-canary-cli-typer`, public, at `d3a04c3` (2026-11-23). Answers:
-  the CLI at `0d61a6b`, the base at `da66891`; `ci: github`, kept Linux only by the author. Package
+- **The canary**: `GrndZero101/python-canary-cli-typer`, public, at `a88e454` (2026-12-01). Answers:
+  the CLI at `1a3e94f`, the base at `ca76f7a`; `ci: github`, kept Linux only by the author. Package
   `python_canary_cli_typer`, script `tdf-cli`. Its history was rewritten on 2026-10-15, so canary
   hashes from before then exist nowhere. **Drive it from a session started in its own directory**:
   hooks and skills load from the session's project. Rehearse an update on a scratch clone
