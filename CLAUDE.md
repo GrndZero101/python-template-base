@@ -171,7 +171,7 @@ becomes a task tagged by the layer it touches, with `--meta source=<project>`.
 
 - **Decisions are ADRs**: `tp doc list --kind adr`. D-0001 to D-0017 are the old decision log's D1
   to D17, which code and tests cite by number; new ones carry on from there
-  (`tp doc new "D22: ..." --kind adr`). Anything waiting on an outside event is `blocked` with that
+  (`tp doc new "D26: ..." --kind adr`). Anything waiting on an outside event is `blocked` with that
   event as its reason.
 - **Read the note "Gotchas and working state"** (`tp doc list --kind note`) before a step that
   touches copier, CI, the canary or Windows: it is what earlier sessions learned the hard way. Add

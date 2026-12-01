@@ -1,19 +1,19 @@
 # Plan board — python-template-base
 
-> 34 tasks · 5 done · 1 doing · 7 blocked
+> 44 tasks · 8 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
 - [x] T-0002 Check the CLI suite is safe to run under pytest-xdist — done 2026-11-22
-- [x] T-0003 Run the CLI repo's suite on pytest-xdist, timed against the 9 minutes — done 2026-11-22, bc1cf83
+- [x] T-0003 Run the CLI repo's suite on pytest-xdist, timed against the 9 minutes — done 2026-12-01, bc1cf83
 - [ ] T-0004 Find out why Windows CI takes ten times Linux's time
-- [x] T-0024 Share one default generation across the CLI suite's read-only tests — done 2026-11-23, 5af9931
+- [x] T-0024 Share one default generation across the CLI suite's read-only tests — done 2026-12-01, 5af9931
 
 ## M-0002 Windows native: the first real project's untried paths (1/3)
 
 - [ ] T-0005 Walk the setup's untried parts on Windows native — **doing**
-- [x] T-0006 DebugMCP on Windows native — done 2026-11-23, a1d4bbe
-- [ ] T-0025 Keep copier's questions to one terminal line
+- [x] T-0006 DebugMCP on Windows native — done 2026-12-01, a1d4bbe
+- [ ] T-0034 Keep copier's questions to one terminal line
 
 ## M-0003 Brownfield adoption: what issue #1's web app shows (0/3)
 
@@ -47,11 +47,23 @@
 - [ ] T-0022 Verify the Textual console by hand
 - [ ] T-0023 The DebugMCP VS Code extension — blocked: Deferred by the author's choice.
 
+## M-0008 Template improvements from the 2026-12-01 downstream review (3/9)
+
+- [x] T-0025 Ignore PERF401 and PERF403 — done 2026-11-30, ec6c9bb
+- [x] T-0026 Import tests with --import-mode=importlib in generated projects — done 2026-11-30, bf34f2f
+- [x] T-0027 Run a generated project's tests in parallel by default — done 2026-11-30, 86c3892
+- [ ] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure
+- [ ] T-0029 Sanction command groups in the typer skill — waiting on T-0028
+- [ ] T-0030 One emit in output.py for the table-or-machine-format switch — waiting on T-0029
+- [ ] T-0031 Google docstrings with required sections, in both templates — waiting on T-0030
+- [ ] T-0032 Update the canary and write the docstring migration recipe — waiting on T-0031
+- [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
+
 ## Other tasks
 
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
-- [ ] T-0026 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off
-- [ ] T-0027 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0026
+- [ ] T-0035 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off
+- [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
 
 ## Blockers
 
@@ -62,3 +74,4 @@
 - T-0012: Waiting for a spec run that shows a model fumbling 'Recipe: add a setting'.
 - T-0016: D5 is open: stay untagged until the canary settles; the author decides when.
 - T-0023: Deferred by the author's choice.
+- T-0033: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
