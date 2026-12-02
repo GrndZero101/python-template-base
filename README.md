@@ -297,6 +297,40 @@ While any file still holds markers, the edit-time gate pauses. A save lists the 
 instead of reporting syntax errors from each one. `check-merge-conflict` blocks the commit if any
 markers remain.
 
+**An update that adds a rule fails your code, not the template's.** The first was the docstring
+rule (2026-12-02): every public function documents itself in `Args:`, `Returns:` or `Yields:`, and
+`Raises:` sections. Files the template owns arrive already converted. What fails is the project's
+own modules, including any file once copied from a skill's reference. The stop gate checks only
+the files a branch changed, so the update commits themselves pass it, but `finish_branch.py` gates
+every file: the update cannot merge until the whole project is converted. Convert on the update's
+branch, after its commits, and finish with `--keep-commits` so the update and the conversion stay
+separate commits:
+
+```bash
+prek run --all-files                  # lists every finding; fix, rerun until clean
+git commit -am "docs: add google docstring sections"
+uv run python tools/finish_branch.py --keep-commits "chore(template): update from the templates"
+```
+
+- `missing-args-section`, `missing-returns-section` and `missing-yields-section` come from
+  `tools/check_conventions.py`: add the section. ruff's `D417` and `DOC` rules then check that the
+  sections match the code, and `DOC501` asks for `Raises:` on every documented function that raises.
+- **A typer command** needs no sections; its docstring is its `--help`. One that raises directly
+  still trips `DOC501`: put `# noqa: DOC501` after its docstring's closing quotes, the only place
+  ruff reads it.
+- **Private helpers are not wholly exempt.** `DOC201` fires on one that returns a value unless its
+  docstring starts with "Return": rephrasing is enough, no section needed. `DOC501` fires on one
+  that raises and has a multi-line docstring.
+
+**Narrowing the rule while you convert does not get the branch merged.** ruff's half can be
+switched off per file with `[tool.ruff.lint.extend-per-file-ignores]` in `pyproject.toml`, never
+`per-file-ignores`, which would replace the base's lists. The conventions half cannot: it has only
+a per-line `# noqa`, and its hook's `exclude` is in `.pre-commit-config.yaml`, which the base owns,
+so an exclusion there conflicts on the next update. Convert in one branch instead. The work is
+mechanical and splits well: to convert the templates, sonnet subagents took three to five files
+each, checking them with `prek run --files`, about a minute a group. On Windows, check their
+output's line endings: scripts they wrote left CRLF.
+
 To pin a version, or to move deliberately, pass a commit. The templates have no release tags yet;
 once they do, `copier update` moves to the latest tag rather than the newest commit.
 
