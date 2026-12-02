@@ -46,6 +46,13 @@ ADRs D-0001 on.
 - Windows CI is opt-in (`gh workflow run ci.yml --ref <branch> -f windows=true`). Warm times on
   2026-10-16 with the CLI suite: Ubuntu 1m26, macOS 4m10, Windows 14m23. `ubuntu-latest` is Ubuntu
   26.04 and has passed (2026-11-22).
+- Why Windows CI is slow (T-0004, 2026-12-02): the runner itself. A process spawn costs 3 to 30
+  times Linux's (`git status` 28 ms against 1 ms, `uv run python` 61 against 20) and 2,000 small
+  files take 833 ms on `C:` against 60 ms. Nothing in the suite causes that. The one fixable part:
+  the uv cache is on `D:` and pytest's tmp on `C:`, so uv cannot hardlink and copies every package;
+  `--basetemp` on `runner.temp` (`D:`) cut each suite by a fifth, now in `ci.yml`. Defender's
+  real-time scan is already off on the runners. Suite times then: Windows base 2m05, CLI 4m42;
+  Linux 15 s and 32 s.
 - Two clones worked from the same `main` for a week (2026-11-23 to 12-01), unpushed on one side:
   both stores minted T-0025 to T-0027 for different tasks, and one re-queued T-0003, already done.
   Push at every checkpoint, and `git fetch` before `tp next`. To reconcile, merge on a branch, take
