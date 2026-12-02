@@ -126,9 +126,13 @@ jobs:
       # --upgrade, not --locked: the suite's copier is the one pytest-copie brings in, and it runs
       # at its latest release like the rest of the toolchain.
       - run: uv sync --upgrade
-      - run: uv run pytest -ra
+      # --basetemp on runner.temp: on Windows that is D:, beside the uv cache, where the default
+      # tmp is C:. Across drives uv cannot hardlink and copies every package into every generated
+      # project; the same drive saved a fifth of each suite's time (T-0004). On the command line,
+      # not in PYTEST_ADDOPTS, which the generated projects' own pytest runs would inherit.
+      - run: uv run pytest -ra --basetemp=${{ runner.temp }}/pytest-base
       # The CLI repo's own environment, with this checkout as the base under test.
       - run: uv sync --upgrade
         working-directory: cli
-      - run: uv run pytest -ra
+      - run: uv run pytest -ra --basetemp=${{ runner.temp }}/pytest-cli
         working-directory: cli
