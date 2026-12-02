@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 45 tasks · 15 done · 1 doing · 8 blocked
+> 47 tasks · 16 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -21,11 +21,13 @@
 - [ ] T-0008 PLR0913 against FastAPI handlers with several dependencies — blocked: Waiting for issue #1's web app to show it in use; unblock when it does.
 - [ ] T-0009 Gate only changed files in a brownfield repo — blocked: Waiting for a brownfield repo's legacy code to fail the gate on main (D15: no machinery before then).
 
-## M-0004 Spec runs and skill wording (0/3)
+## M-0004 Spec runs and skill wording (1/5)
 
-- [ ] T-0010 Rerun the spec runs to measure the fixes since the currency run
+- [x] T-0010 Rerun the spec runs to measure the fixes since the currency run — done 2026-12-02, 96f889b
 - [ ] T-0011 Skill lines from the spend run, on a second occurrence — blocked: Waiting for a second occurrence in a spec run; act on each item only then.
 - [ ] T-0012 Declare each setting once — blocked: Waiting for a spec run that shows a model fumbling 'Recipe: add a setting'.
+- [ ] T-0038 Fix the validated-argument recipe's traps the currency rerun hit
+- [ ] T-0039 Give check_conventions an opt-out marker that ruff does not warn about
 
 ## M-0005 More layers: the base's canary and cli-stdlib (ask first) (0/3)
 
