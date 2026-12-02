@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 47 tasks · 16 done · 1 doing · 8 blocked
+> 47 tasks · 16 done · 2 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -26,7 +26,7 @@
 - [x] T-0010 Rerun the spec runs to measure the fixes since the currency run — done 2026-12-02, 96f889b
 - [ ] T-0011 Skill lines from the spend run, on a second occurrence — blocked: Waiting for a second occurrence in a spec run; act on each item only then.
 - [ ] T-0012 Declare each setting once — blocked: Waiting for a spec run that shows a model fumbling 'Recipe: add a setting'.
-- [ ] T-0038 Fix the validated-argument recipe's traps the currency rerun hit
+- [ ] T-0038 Fix the validated-argument recipe's traps the currency rerun hit — **doing** · verify: ``S=../python-template-cli-typer/template/.claude/skills/python-cli-typer/SKILL.md && grep -q "isinstance(raw, Decimal)" $S && ! grep -q "shows the function" $S && ! grep -rq "then \`prek run --all-files\`" template/.claude ../python-template-cli-typer/template/.claude && B=$PWD && cd ../python-template-cli-typer && BASE_TEMPLATE_DIR=$B uv run pytest -q -k skill_reference_code_passes``
 - [ ] T-0039 Give check_conventions an opt-out marker that ruff does not warn about
 
 ## M-0005 More layers: the base's canary and cli-stdlib (ask first) (0/3)
