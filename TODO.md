@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 45 tasks · 12 done · 1 doing · 8 blocked
+> 45 tasks · 12 done · 2 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -56,7 +56,7 @@
 - [x] T-0029 Sanction command groups in the typer skill — done 2026-12-01, 6bb0839
 - [x] T-0030 One emit in output.py for the table-or-machine-format switch — done 2026-12-01, 48bf64d
 - [x] T-0031 Google docstrings with required sections, in both templates — done 2026-12-02, 7acf019
-- [ ] T-0032 Update the canary and write the docstring migration recipe
+- [ ] T-0032 Update the canary and write the docstring migration recipe — **doing** · verify: `grep -rq 'Args:' ../python-canary-cli-typer/src && grep -q 'worksteal' ../python-canary-cli-typer/pyproject.toml && grep -qi 'docstring' README.md`
 - [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
 
 ## Other tasks
