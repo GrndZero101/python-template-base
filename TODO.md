@@ -62,7 +62,7 @@
 ## Other tasks
 
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
-- [ ] T-0035 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off
+- [x] ~~T-0035 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off~~ — cancelled
 - [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
 - [ ] T-0037 Port the canary's weather command to CliError
 
