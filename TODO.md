@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 45 tasks · 11 done · 1 doing · 8 blocked
+> 45 tasks · 11 done · 2 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (3/4)
 
@@ -55,7 +55,7 @@
 - [x] T-0028 Ship errors.py in the typer scaffold, with exit 3 for a partial failure — done 2026-12-01, 580b0ee
 - [x] T-0029 Sanction command groups in the typer skill — done 2026-12-01, 6bb0839
 - [x] T-0030 One emit in output.py for the table-or-machine-format switch — done 2026-12-01, 48bf64d
-- [ ] T-0031 Google docstrings with required sections, in both templates
+- [ ] T-0031 Google docstrings with required sections, in both templates — **doing** · verify: `grep -q 'convention = "google"' template/ruff-base.toml && grep -q 'Args:' template/tools/stop_gate.py && grep -rq 'Args:' ../python-template-cli-typer/template/src`
 - [ ] T-0032 Update the canary and write the docstring migration recipe — waiting on T-0031
 - [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
 
