@@ -1,8 +1,8 @@
 # Plan board — python-template-base
 
-> 45 tasks · 14 done · 1 doing · 8 blocked
+> 45 tasks · 15 done · 1 doing · 8 blocked
 
-## M-0001 Faster suites for local loops (4/4)
+## M-0001 Faster suites for local loops (4/4) — done
 
 - [x] T-0002 Check the CLI suite is safe to run under pytest-xdist — done 2026-11-22
 - [x] T-0003 Run the CLI repo's suite on pytest-xdist, timed against the 9 minutes — done 2026-12-01, bc1cf83
