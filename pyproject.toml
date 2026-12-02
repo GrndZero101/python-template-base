@@ -50,10 +50,11 @@ select = [
     "B", "C4", "SIM", "PERF", "RUF",
     "RET", "TRY", "EM", "BLE",
     "T20", "PTH", "DTZ", "ARG", "SLF", "PT", "S",
+    # Google docstrings with sections (D23), as in the template's ruff-base.toml.
+    "D401",
+    "DOC102", "DOC201", "DOC202", "DOC402", "DOC403", "DOC501", "DOC502",
 ]
 ignore = [
-    "incorrect-blank-line-before-class",
-    "multi-line-summary-second-line",
     "undocumented-public-module",
     "undocumented-public-package",
     "line-too-long",
@@ -64,12 +65,16 @@ ignore = [
     "manual-dict-comprehension",
 ]
 
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [tool.ruff.lint.per-file-ignores]
 # Generation tests assert, use literals, and must shell out to run the generated project's own
 # gate — running that gate in-process is not possible, and it is the whole point of the test.
 "tests/**" = [
     "assert",
     "D",
+    "DOC",
     "ANN",
     "magic-value-comparison",
     "subprocess-without-shell-equals-true",

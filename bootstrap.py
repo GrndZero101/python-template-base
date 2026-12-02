@@ -63,7 +63,11 @@ class Runner(Protocol):
 def _run(
     command: list[str], env: Mapping[str, str] | None = None
 ) -> subprocess.CompletedProcess[str]:
-    """Run `command` and capture its output. Never a shell string."""
+    """Run `command` and capture its output. Never a shell string.
+
+    Returns:
+        The finished process, whose output is text and whose failure is not raised.
+    """
     logger.debug("running %s", command)
     return subprocess.run(command, capture_output=True, text=True, check=False, env=env)  # noqa: S603
 
@@ -80,13 +84,20 @@ def _attach(command: list[str], env: Mapping[str, str] | None = None) -> int:
     """Run `command` at the terminal, for the questions it asks, and return its exit code.
 
     Its stdout goes to stderr, which is still the terminal, so the helper's own stdout stays data.
+
+    Returns:
+        The command's exit code.
     """
     logger.debug("running %s", command)
     return subprocess.run(command, stdout=sys.stderr, check=False, env=env).returncode  # noqa: S603
 
 
 def _confirm(question: str) -> bool:
-    """Ask `question` on stderr, which leaves stdout to the report, and read a yes or no."""
+    """Ask `question` on stderr, which leaves stdout to the report, and read a yes or no.
+
+    Returns:
+        True only for `y` or `yes`, in any case.
+    """
     sys.stderr.write(f"bootstrap: {question}? [y/N] ")
     sys.stderr.flush()
     return sys.stdin.readline().strip().lower() in {"y", "yes"}
@@ -117,7 +128,14 @@ class Check:
 
 
 def parse_tool_list(text: str) -> dict[str, str]:
-    """Return {name: version} from `uv tool list`, whose tools are lines like `copier v9.18.2`."""
+    """Return {name: version} from `uv tool list`, whose tools are lines like `copier v9.18.2`.
+
+    Args:
+        text: The output of `uv tool list`.
+
+    Returns:
+        Each tool's name mapped to its version.
+    """
     tools: dict[str, str] = {}
     for line in text.splitlines():
         if not line or line.startswith(("-", " ")):
@@ -129,7 +147,16 @@ def parse_tool_list(text: str) -> dict[str, str]:
 
 
 def copier_settings_path(env: Mapping[str, str], home: Path, system: str) -> Path:
-    """Return where copier reads its settings: COPIER_SETTINGS_PATH, else the platform's default."""
+    """Return where copier reads its settings: COPIER_SETTINGS_PATH, else the platform's default.
+
+    Args:
+        env: The environment, searched for COPIER_SETTINGS_PATH.
+        home: The user's home directory.
+        system: The platform name, as `platform.system()` gives it.
+
+    Returns:
+        The path of the settings file, which may not exist.
+    """
     override = env.get("COPIER_SETTINGS_PATH")
     if override:
         return Path(override)
@@ -143,7 +170,14 @@ def copier_settings_path(env: Mapping[str, str], home: Path, system: str) -> Pat
 
 
 def check_uv(probe: Probe) -> Check:
-    """Report the running uv's version. The shim has already updated it to the latest."""
+    """Report the running uv's version. The shim has already updated it to the latest.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        One check, ok when uv reports its version.
+    """
     completed = probe.run(["uv", "self", "version", "--short"])
     if completed.returncode != 0:
         return Check("uv", ok=False, detail=f"`uv self version` failed: {completed.stderr.strip()}")
@@ -151,7 +185,14 @@ def check_uv(probe: Probe) -> Check:
 
 
 def check_uv_tools(probe: Probe) -> list[Check]:
-    """Report copier and prek, which must be uv tools rather than anything else on PATH."""
+    """Report copier and prek, which must be uv tools rather than anything else on PATH.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        One check per tool in UV_TOOLS.
+    """
     completed = probe.run(["uv", "tool", "list"])
     if completed.returncode != 0:
         detail = f"`uv tool list` failed: {completed.stderr.strip()}"
@@ -168,7 +209,14 @@ def check_uv_tools(probe: Probe) -> list[Check]:
 
 
 def check_git_identity(probe: Probe) -> list[Check]:
-    """Report git's user.name and user.email, which every generated project commits as."""
+    """Report git's user.name and user.email, which every generated project commits as.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        One check for git itself, or one each for the name and the email.
+    """
     if probe.which("git") is None:
         return [Check("git", ok=False, detail="git is not installed")]
     checks: list[Check] = []
@@ -184,7 +232,14 @@ def check_git_identity(probe: Probe) -> list[Check]:
 
 
 def check_copier_settings(probe: Probe) -> Check:
-    """Report copier's settings file, whose defaults answer the author questions. Advice only."""
+    """Report copier's settings file, whose defaults answer the author questions. Advice only.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        An advice-only check, ok when the settings file exists.
+    """
     path = copier_settings_path(probe.env, probe.home, probe.system)
     if path.is_file():
         return Check("copier settings", ok=True, detail=str(path), required=False)
@@ -193,7 +248,14 @@ def check_copier_settings(probe: Probe) -> Check:
 
 
 def check_gh(probe: Probe) -> Check:
-    """Report the GitHub CLI and its login. Advice only: nothing needs it, it offers a noreply email."""
+    """Report the GitHub CLI and its login. Advice only: nothing needs it, it offers a noreply email.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        An advice-only check, ok when gh is installed and logged in.
+    """
     if probe.which("gh") is None:
         return Check("gh", ok=False, detail="not installed (optional)", required=False)
     completed = probe.run(["gh", "auth", "status"])
@@ -203,7 +265,14 @@ def check_gh(probe: Probe) -> Check:
 
 
 def doctor(probe: Probe) -> list[Check]:
-    """Run every check, changing nothing, in the order the report shows them."""
+    """Run every check, changing nothing, in the order the report shows them.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        Every check, in report order.
+    """
     if probe.which("uv") is None:
         checks = [Check("uv", ok=False, detail="not on PATH: run this as sh bootstrap.sh doctor")]
     else:
@@ -215,7 +284,14 @@ def doctor(probe: Probe) -> list[Check]:
 
 
 def upgrade_uv_tools(probe: Probe) -> bool:
-    """Install each of UV_TOOLS that is missing and upgrade the rest. Return whether all worked."""
+    """Install each of UV_TOOLS that is missing and upgrade the rest. Return whether all worked.
+
+    Args:
+        probe: The machine to change.
+
+    Returns:
+        True when every install or upgrade succeeded.
+    """
     listed = probe.run(["uv", "tool", "list"])
     installed = parse_tool_list(listed.stdout) if listed.returncode == 0 else {}
     all_ok = True
@@ -230,7 +306,15 @@ def upgrade_uv_tools(probe: Probe) -> bool:
 
 
 def git_config(probe: Probe, key: str) -> str:
-    """Return git's value for `key`, or "" when git is missing or the key is unset."""
+    """Return git's value for `key`, or "" when git is missing or the key is unset.
+
+    Args:
+        probe: The machine to read.
+        key: The git config key, such as `user.name`.
+
+    Returns:
+        The value, stripped, or an empty string.
+    """
     if probe.which("git") is None:
         return ""
     completed = probe.run(["git", "config", "--get", key])
@@ -242,6 +326,12 @@ def noreply_email(probe: Probe) -> str | None:
 
     Built from the account's id and login, which gh's default token can read: the account's own
     email it cannot, when that is private.
+
+    Args:
+        probe: The machine to read.
+
+    Returns:
+        The address, or None when gh is missing or fails.
     """
     if probe.which("gh") is None:
         return None
@@ -253,7 +343,16 @@ def noreply_email(probe: Probe) -> str | None:
 
 
 def choose_email(probe: Probe, git_email: str, *, noreply: bool) -> str:
-    """Return git's email, or the GitHub noreply address when asked for it or agreed to."""
+    """Return git's email, or the GitHub noreply address when asked for it or agreed to.
+
+    Args:
+        probe: The machine to read and, when interactive, to ask.
+        git_email: The email git is configured with, possibly empty.
+        noreply: Whether to use the noreply address without asking.
+
+    Returns:
+        The email to write into the settings.
+    """
     private = noreply_email(probe)
     if private is None or private == git_email:
         return git_email
@@ -271,6 +370,13 @@ def settings_text(name: str, email: str) -> str:
     """Return copier's settings file answering the author questions.
 
     YAML, written without a YAML library: a JSON string is a valid YAML double-quoted scalar.
+
+    Args:
+        name: The author's name.
+        email: The author's email.
+
+    Returns:
+        The settings file's text.
     """
     return (
         f"{SETTINGS_HEADER}defaults:\n"
@@ -283,6 +389,15 @@ def write_settings(probe: Probe, path: Path, text: str, *, assume_yes: bool) -> 
     """Write `text` to `path`, showing the diff and asking before replacing anything there.
 
     Return False only when consent was needed and there was no way to ask; a "no" is an answer.
+
+    Args:
+        probe: The machine to ask.
+        path: Where the settings file goes.
+        text: What it should contain.
+        assume_yes: Whether to replace an existing file without asking.
+
+    Returns:
+        False when consent was needed and could not be asked, else True.
     """
     old = path.read_text(encoding="utf-8") if path.is_file() else None
     if old == text:
@@ -306,7 +421,16 @@ def write_settings(probe: Probe, path: Path, text: str, *, assume_yes: bool) -> 
 
 
 def setup(probe: Probe, *, assume_yes: bool, noreply: bool) -> bool:
-    """Install or upgrade the uv tools and write copier's settings. Return whether all worked."""
+    """Install or upgrade the uv tools and write copier's settings. Return whether all worked.
+
+    Args:
+        probe: The machine to change.
+        assume_yes: Whether to replace an existing settings file without asking.
+        noreply: Whether to use the GitHub noreply address without asking.
+
+    Returns:
+        True when the tools and the settings both worked.
+    """
     tools_ok = upgrade_uv_tools(probe)
     name = git_config(probe, "user.name")
     if not name:
@@ -319,7 +443,11 @@ def setup(probe: Probe, *, assume_yes: bool, noreply: bool) -> bool:
 
 
 def _occupied(path: Path) -> bool:
-    """Return whether `path` is a file, or a directory with anything in it."""
+    """Return whether `path` is a file, or a directory with anything in it.
+
+    Returns:
+        True when there is something at `path` that generating over it would clobber.
+    """
     return path.exists() and (not path.is_dir() or any(path.iterdir()))
 
 
@@ -327,6 +455,9 @@ def _ready_for_copier(probe: Probe) -> bool:
     """Return whether doctor passes and copier is on PATH, saying what to do when not.
 
     The report goes to stderr: the commands that check this keep stdout for their own data.
+
+    Returns:
+        True when doctor's required checks pass and copier is on PATH.
     """
     checks = doctor(probe)
     failed = failed_checks(checks)
@@ -341,7 +472,17 @@ def _ready_for_copier(probe: Probe) -> bool:
 
 
 def new(probe: Probe, destination: Path, *, template: str, copier_args: list[str]) -> bool:
-    """Generate a project at `destination` with copier, once doctor passes. Return whether it did."""
+    """Generate a project at `destination` with copier, once doctor passes. Return whether it did.
+
+    Args:
+        probe: The machine to run on.
+        destination: Where to generate the project.
+        template: The template to copy from.
+        copier_args: Extra arguments for `copier copy`.
+
+    Returns:
+        True when copier exited 0.
+    """
     if not _ready_for_copier(probe):
         return False
     if _occupied(destination):
@@ -359,12 +500,20 @@ def new(probe: Probe, destination: Path, *, template: str, copier_args: list[str
 def _git(
     probe: Probe, root: Path, *args: str, env: Mapping[str, str] | None = None
 ) -> subprocess.CompletedProcess[str]:
-    """Run git in `root`."""
+    """Run git in `root`.
+
+    Returns:
+        The finished git process.
+    """
     return probe.run(["git", "-C", str(root), *args], env)
 
 
 def _clean_checkout(probe: Probe, root: Path) -> bool:
-    """Return whether `root` is a git checkout with nothing uncommitted, saying why not."""
+    """Return whether `root` is a git checkout with nothing uncommitted, saying why not.
+
+    Returns:
+        True when `root` is a clean git checkout.
+    """
     completed = _git(probe, root, "status", "--porcelain")
     if completed.returncode != 0:
         logger.error("%s is not a git checkout: %s", root, completed.stderr.strip())
@@ -410,7 +559,11 @@ class Layer:
 
     @property
     def name(self) -> str:
-        """Return the template's repository name, the last part of its source."""
+        """Return the template's repository name, the last part of its source.
+
+        Returns:
+            The repository name, or the answers file's name when there is no source.
+        """
         if not self.source:
             return self.answers
         return re.split(r"[/\\]", self.source.rstrip("/\\"))[-1].removesuffix(".git")
@@ -425,7 +578,11 @@ class UpdateRun:
     finish: bool = False
 
     def rerun(self) -> str:
-        """Return the command that carries on where this run stopped."""
+        """Return the command that carries on where this run stopped.
+
+        Returns:
+            A shell-quoted command line.
+        """
         command = ["sh", str(HERE / "bootstrap.sh"), "update", str(self.project)]
         if self.finish:
             command.append("--finish")
@@ -435,7 +592,15 @@ class UpdateRun:
 
 
 def read_layer(project: Path, answers: str) -> Layer | None:
-    """Return the layer that `answers` records in `project`, or None when there is no such file."""
+    """Return the layer that `answers` records in `project`, or None when there is no such file.
+
+    Args:
+        project: The generated project.
+        answers: The answers file's name within it.
+
+    Returns:
+        The layer, or None when the file is missing.
+    """
     path = project / answers
     if not path.is_file():
         return None
@@ -445,7 +610,11 @@ def read_layer(project: Path, answers: str) -> Layer | None:
 
 
 def _branch(probe: Probe, root: Path) -> str:
-    """Return the branch checked out in `root`, or "" when there is none."""
+    """Return the branch checked out in `root`, or "" when there is none.
+
+    Returns:
+        The branch name, or an empty string.
+    """
     completed = _git(probe, root, "branch", "--show-current")
     return completed.stdout.strip() if completed.returncode == 0 else ""
 
@@ -454,6 +623,9 @@ def _on_update_branch(probe: Probe, project: Path) -> bool:
     """Move onto UPDATE_BRANCH from main, taking the working tree along, unless it is there already.
 
     Left until there is something to commit, so an update that changes nothing leaves no branch.
+
+    Returns:
+        True when the project is on UPDATE_BRANCH afterwards.
     """
     if _branch(probe, project) == UPDATE_BRANCH:
         return True
@@ -466,7 +638,11 @@ def _on_update_branch(probe: Probe, project: Path) -> bool:
 
 
 def _layers_to_update(probe: Probe, project: Path) -> list[Layer] | None:
-    """Return the project's layers in update order, or None when it cannot be updated now."""
+    """Return the project's layers in update order, or None when it cannot be updated now.
+
+    Returns:
+        The layers, or None when the project cannot be updated now.
+    """
     if not _ready_for_copier(probe) or not _clean_checkout(probe, project):
         return None
     branch = _branch(probe, project)
@@ -492,6 +668,9 @@ def _project_env(probe: Probe) -> dict[str, str]:
 
     `uv run --script` points VIRTUAL_ENV at the helper's own environment, and every uv run in the
     project would warn that it ignores it.
+
+    Returns:
+        A copy of the probe's environment without VIRTUAL_ENV.
     """
     return {name: value for name, value in probe.env.items() if name != "VIRTUAL_ENV"}
 
@@ -507,7 +686,11 @@ def _stop(run: UpdateRun, layer: Layer, first: str) -> None:
 
 
 def _commit_layer(probe: Probe, run: UpdateRun, layer: Layer) -> Check:
-    """Commit what updating `layer` changed, on UPDATE_BRANCH."""
+    """Commit what updating `layer` changed, on UPDATE_BRANCH.
+
+    Returns:
+        A passing check with the commits' range, or a failing one saying what went wrong.
+    """
     moved = read_layer(run.project, layer.answers) or layer
     if not _on_update_branch(probe, run.project):
         return Check(layer.name, ok=False, detail=f"could not switch to {UPDATE_BRANCH}")
@@ -525,7 +708,16 @@ def _commit_layer(probe: Probe, run: UpdateRun, layer: Layer) -> Check:
 
 
 def update_layer(probe: Probe, run: UpdateRun, layer: Layer) -> Check:
-    """Bring one layer up to date and commit it. A failed check means stop here."""
+    """Bring one layer up to date and commit it. A failed check means stop here.
+
+    Args:
+        probe: The machine to run on.
+        run: What this update was asked to do.
+        layer: The layer to update.
+
+    Returns:
+        A passing check when the layer is up to date and committed, else a failing one.
+    """
     logger.info("%s: copier update from %s", layer.name, layer.commit)
     command = ["copier", "update", "--trust", "-a", layer.answers, *run.copier_args]
     returncode = probe.attach([*command, str(run.project)])
@@ -550,7 +742,16 @@ def update_layer(probe: Probe, run: UpdateRun, layer: Layer) -> Check:
 
 
 def update(probe: Probe, run: UpdateRun, layers: list[Layer]) -> list[Check]:
-    """Update each layer in turn, stopping at the first that does not finish cleanly."""
+    """Update each layer in turn, stopping at the first that does not finish cleanly.
+
+    Args:
+        probe: The machine to run on.
+        run: What this update was asked to do.
+        layers: The layers, in update order.
+
+    Returns:
+        One check per layer attempted, the last failing if it stopped early.
+    """
     checks: list[Check] = []
     for layer in layers:
         check = update_layer(probe, run, layer)
@@ -561,7 +762,15 @@ def update(probe: Probe, run: UpdateRun, layers: list[Layer]) -> list[Check]:
 
 
 def finish_update(probe: Probe, project: Path) -> bool:
-    """Run the project's finish_branch.py on UPDATE_BRANCH, which merges it into main."""
+    """Run the project's finish_branch.py on UPDATE_BRANCH, which merges it into main.
+
+    Args:
+        probe: The machine to run on.
+        project: The generated project.
+
+    Returns:
+        True when finish_branch.py exited 0.
+    """
     command = ["uv", "run", "--directory", str(project), "python", "tools/finish_branch.py"]
     returncode = probe.attach([*command, UPDATE_SUMMARY], _project_env(probe))
     if returncode != 0:
@@ -571,7 +780,11 @@ def finish_update(probe: Probe, project: Path) -> bool:
 
 
 def _update(probe: Probe, args: argparse.Namespace) -> int:
-    """Run `update`: each layer, a report of them on stdout, then the finish or how to do it."""
+    """Run `update`: each layer, a report of them on stdout, then the finish or how to do it.
+
+    Returns:
+        The exit code.
+    """
     run = UpdateRun(Path(args.project).resolve(), tuple(args.copier_args), finish=args.finish)
     # The latest copier does the update and the latest prek gates its commits, as on CI.
     if not upgrade_uv_tools(probe):
@@ -596,12 +809,26 @@ def _update(probe: Probe, args: argparse.Namespace) -> int:
 
 
 def failed_checks(checks: list[Check]) -> list[str]:
-    """Return the names of the required checks that failed."""
+    """Return the names of the required checks that failed.
+
+    Args:
+        checks: The report's checks.
+
+    Returns:
+        The names, in order.
+    """
     return [check.name for check in checks if check.required and not check.ok]
 
 
 def render(checks: list[Check]) -> str:
-    """Return the report: one aligned line per check, `ok`, `FAIL`, or `warn` for advice."""
+    """Return the report: one aligned line per check, `ok`, `FAIL`, or `warn` for advice.
+
+    Args:
+        checks: The report's checks.
+
+    Returns:
+        The report, one newline-terminated line per check.
+    """
     width = max(len(check.name) for check in checks)
     lines: list[str] = []
     for check in checks:
@@ -664,7 +891,15 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None, probe: Probe | None = None) -> int:
-    """Entry point. Returns an exit code; never calls sys.exit itself."""
+    """Entry point. Returns an exit code; never calls sys.exit itself.
+
+    Args:
+        argv: The command line without the program name, or None for `sys.argv`.
+        probe: The machine to run on, or None for the real one.
+
+    Returns:
+        0 on success, FAILED when a required check or command failed.
+    """
     args = _build_parser().parse_args(argv)
     level = logging.DEBUG if args.verbose else logging.INFO
     # force: basicConfig is a no-op once a handler exists, and a test calls main more than once.

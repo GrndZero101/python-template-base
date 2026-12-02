@@ -37,7 +37,21 @@ How it is enforced (ruff 0.17.6, probed 2026-12-01):
   for some. So the conventions rule also flags a public function that returns a value and has no
   `Returns:`, whatever its first word. A `Returns:` section then repeats a "Return ..." summary;
   that duplication is accepted. `Yields:` on a generator follows the same rule, by the same
-  reasoning; that reading is the recording session's, not something the author was asked.
+  reasoning: the author confirmed it on 2026-12-02. `DOC402` skips a "Yield ..." summary as
+  `DOC201` skips "Return ...". A generator that yields only `None`, a context manager, needs no
+  `Yields:`; nor does a property need `Returns:`, matching ruff.
+- **A typer command** is known by its shape: it returns `None`, and takes `ctx: typer.Context`
+  first or declares a `typer.Option` or `typer.Argument`. Probed on 2026-12-02: all 86 commands in
+  the CLI template, taskplan, tlc and the canary take a `Context` first; the TUI reference's
+  `browse_command` takes none, hence the second form. The six public helpers that take a `Context`
+  first (`global_options`, `runtime`, `qualify_subject`) all return a value.
+- **`DOC501` and commands** (the author, 2026-12-02): ruff cannot tell a command apart, and click's
+  `` trick fails (`D301`, and `DOC501` still fires). A command that raises directly takes
+  `# noqa: DOC501 - a command's docstring is its --help` after its docstring's closing quotes, the
+  only place ruff reads it. Downstream that is 18 of taskplan's commands, 11 of tlc's and 1 of the
+  canary's.
+- The root's `bootstrap.py` follows the rule too: the root's `conventions` hook already ran on it,
+  and the root's ruff settings carry the same convention and `DOC` rules.
 
 What it costs, counted on 2026-12-01: 0 of 1,137 functions downstream have a section today. Public
 functions with parameters and no `Args:`: taskplan 410 (56 of them commands), tlc 215 (24), the
