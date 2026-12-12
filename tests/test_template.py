@@ -22,6 +22,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import yaml
 from pytest_copie.plugin import Copie
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +49,9 @@ SCRIPT_TEST_NAME = "test_yaml_to_json.py"
 BREAK_TARGET = 'sort_keys=True) + "\\n"'
 GATE = ["prek", "run", "--all-files", "--skip", "no-commit-to-branch"]
 TESTS = ["uv", "run", "python", "-m", "pytest", "-q"]
+# copier draws a question's help on one line after a two-column glyph and a space, and cuts it at
+# the terminal's edge: 77 characters fit in 80 columns.
+HELP_WIDTH = 77
 
 
 def _run(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -154,6 +158,16 @@ def _python_choices() -> list[str]:
 def test_the_ceiling_test_tracks_copier_yml() -> None:
     """Adding a newer Python to copier.yml must move the ceiling test with it, not leave it behind."""
     assert _python_choices()[-1] == PYTHON_CEILING
+
+
+def test_every_help_fits_on_one_terminal_line() -> None:
+    """A help longer than the line is cut mid-word at the prompt, losing its end."""
+    config = yaml.safe_load((REPO_ROOT / "copier.yml").read_text(encoding="utf-8"))
+    for name, question in config.items():
+        if name.startswith("_") or "help" not in question:
+            continue
+        width = len(question["help"])
+        assert width <= HELP_WIDTH, f"{name}: help is {width} characters; keep it to {HELP_WIDTH}"
 
 
 def test_every_bash_permission_has_a_powershell_twin() -> None:
