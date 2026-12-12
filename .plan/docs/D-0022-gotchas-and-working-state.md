@@ -134,3 +134,7 @@ ADRs D-0001 on.
   so a session drives `debugmcp serve --stdio` over JSON-RPC itself, or runs `claude -p`.
 - The hooks run in real interactive sessions on Windows: gdt's field reports came from them, and
   its first `copier update` (2026-10-21) proved the gate's pause on conflict markers.
+- A commit's generation hook in the CLI repo failed once (2026-12-13, T-0044) in
+  `test_a_project_still_passes_its_gate_after_updating`: copier's local `git clone` of that repo
+  died with `fatal: hardlink different from source`. The same test had passed minutes before and
+  passed on a plain retry of the commit. Retry once; investigate only if it comes back.
