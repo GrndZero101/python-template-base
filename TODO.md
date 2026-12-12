@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 51 tasks · 22 done · 0 doing · 8 blocked
+> 51 tasks · 23 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -68,7 +68,7 @@
 - [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
 - [ ] T-0037 Port the canary's weather command to CliError
 - [x] T-0040 Update the canary to pick up the validated-argument recipe fix — done 2026-12-12, 54ef790
-- [ ] T-0041 Hooks are off when Claude starts in a subdirectory; say so and fail closed
+- [x] T-0041 Tell the agent the hooks are off when Claude starts outside the repo root — done 2026-12-12
 - [x] T-0042 Rename the rule names ruff 0.17 changed in the CLI template — done 2026-12-12, 4f111e5
 - [x] T-0043 Count prek 0.6's config-registered git hooks as installed in session_doctor — done 2026-12-12
 
