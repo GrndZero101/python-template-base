@@ -59,7 +59,7 @@ author_email:
 python_version:
   type: str
   help: Minimum Python version
-  default: "{{ _external_data.use_case.python_version | default('3.14') }}"
+  default: "{{ _external_data.use_case.python_version | default('3.15') }}"
   choices:
     - "3.12"
     - "3.13"

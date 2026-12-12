@@ -138,3 +138,8 @@ ADRs D-0001 on.
   `test_a_project_still_passes_its_gate_after_updating`: copier's local `git clone` of that repo
   died with `fatal: hardlink different from source`. The same test had passed minutes before and
   passed on a plain retry of the commit. Retry once; investigate only if it comes back.
+- The CLI repo's commit hook generates from `gh:GrndZero101/python-template-base`, through copier's
+  mirror of it. After a base push, the next CLI commit failed (2026-12-13, T-0045): its xdist
+  workers all ran `git remote update --prune` on the stale mirror at once and lost the ref lock
+  (`cannot lock ref 'refs/heads/main'`), 16 errors. A retry passed, since one worker had updated
+  the mirror. After pushing the base, expect this once; it is not the change.

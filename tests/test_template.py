@@ -32,7 +32,7 @@ SHARED_ANSWERS = {
     "project_name": "Weather Tools",
     "author_name": "A Dev",
     "author_email": "dev@example.com",
-    "python_version": "3.14",
+    "python_version": "3.15",
 }
 
 # What replaces a list in ruff-base.toml instead of adding to it. `extend-*` keys are the way in.
