@@ -2,12 +2,12 @@
 id: D-0028
 title: 'D26: Python 3.15 is the default python_version'
 kind: adr
-status: draft
+status: approved
 tasks:
 - T-0045
 - T-0046
 created_at: '2026-12-12T22:39:44Z'
-updated_at: '2026-12-12T22:52:56Z'
+updated_at: '2026-12-12T23:15:32Z'
 ---
 
 ## D26: Python 3.15 is the default python_version
