@@ -5,8 +5,9 @@ kind: adr
 status: draft
 tasks:
 - T-0045
+- T-0046
 created_at: '2026-12-12T22:39:44Z'
-updated_at: '2026-12-12T22:40:07Z'
+updated_at: '2026-12-12T22:52:56Z'
 ---
 
 ## D26: Python 3.15 is the default python_version
