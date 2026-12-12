@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 48 tasks · 17 done · 1 doing · 8 blocked
+> 49 tasks · 17 done · 1 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -68,6 +68,7 @@
 - [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
 - [ ] T-0037 Port the canary's weather command to CliError
 - [ ] T-0040 Update the canary to pick up the validated-argument recipe fix
+- [ ] T-0041 Hooks are off when Claude starts in a subdirectory; say so and fail closed
 
 ## Blockers
 
