@@ -29,7 +29,6 @@ same rules. What follows is only what differs at this level.
 | `bootstrap.sh`, `bootstrap.py` | The setup helper: a POSIX `sh` shim that installs or updates `uv`, then a uv script. Not shipped. |
 | `tests/test_bootstrap*.py` | The helper's tests: the shim against a stub `uv`, the script on a fake machine. |
 | `.plan/` | The `tp` store for all three repos' work: tasks, ADRs and notes. Not shipped. |
-| `.claude/skills/taskplan/` | How to work with `tp`, written by `tp init --claude`. Not shipped. |
 | `TODO.md` | `tp`'s board, regenerated on every write to the store. Never edited by hand. |
 
 **Every generated file has exactly one owner**: it is rendered by the base or by a use case, never
@@ -153,12 +152,23 @@ It runs the root's whole gate before merging, generation test included: about fi
 <!-- taskplan:begin -->
 ## Task tracking
 
-This repo tracks work with `tp` (see .claude/skills/taskplan). Never keep plans only in context.
+This repo tracks work with `tp` (see the taskplan skill). Never keep plans only in context.
 
-- Start of session / after compaction: `tp status`, then `tp next`.
-- Work one task at a time: `tp start ID` → implement → `tp done ID --commit-head`.
-- Record decisions and dead ends with `tp note ID "..."`.
-- If stuck after 2 attempts: `tp block ID --reason "..."` and move to `tp next`.
+- Start of session / after compaction: resume the `doing` task the session brief (or `tp status`)
+  names; with none, `tp next --start --brief` claims the next task and prints its brief.
+- Work one task at a time: implement (`tp note ID "..."` for decisions and dead ends) →
+  `tp verify ID` until it passes → commit with `tp trailer ID` in the message →
+  `tp done ID --fold-plan` (`--commit-head --commit-plan` once the commit is pushed) → go on from
+  `next` in its output.
+- If stuck after 2 attempts: `tp block ID --reason "..."` and move to `tp next --start --brief`.
+- A checkpoint (`C-...`) is the owner's to approve. When one awaits approval, say so and stop.
+- Mark a task only the owner can do `--owner human`; `tp next` never hands it out. Write it
+  (and any checkpoint) as a person's task: numbered steps with copy-paste commands, checked
+  against current docs; see the skill's reference/owner.md.
+- `tp tree` shows where each milestone stands; `tp mine` what waits on the owner. A focused
+  milestone is what the owner wants finished: suggest its work first.
+- `tp ui` is the owner's screen, not yours; point them to it for what waits on them.
+- Never stop to ask the owner: record questions with `tp ask ID "..."` and carry on.
 - Never edit .plan/*.jsonl by hand.
 <!-- taskplan:end -->
 

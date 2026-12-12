@@ -2,3 +2,5 @@
 # Windows clone must still run `sh bootstrap.sh`, and copier renders a generated project from the
 # clone it makes, so CRLF here would become CRLF there. template/.gitattributes is what ships.
 * text=auto eol=lf
+.plan/tasks.jsonl  merge=tp-tasks
+.plan/events.jsonl merge=tp-events
