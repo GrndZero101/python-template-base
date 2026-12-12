@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 54 tasks · 27 done · 0 doing · 8 blocked
+> 54 tasks · 28 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -35,7 +35,7 @@
 - [ ] T-0014 Seed python-template-cli-stdlib
 - [ ] T-0015 Review whether the base's _external_data defaults earn their place
 
-## M-0006 Releases and updates (phase 8's rest; ask first) (2/7)
+## M-0006 Releases and updates (phase 8's rest; ask first) (3/7)
 
 - [ ] T-0016 Cut v0.1.0 in both template repos — blocked: D5 is open: stay untagged until the canary settles; the author decides when.
 - [ ] T-0017 Per-release update notes — waiting on T-0016
@@ -43,7 +43,7 @@
 - [ ] T-0019 Automate the dependency floors' updates
 - [x] T-0044 Raise every dependency floor and lock in both template repos to the latest releases — done 2026-12-12
 - [x] T-0045 Decide whether Python 3.15 becomes the default python_version — done 2026-12-12
-- [ ] T-0046 Update the canary to the upgraded floors and the 3.15 default
+- [x] T-0046 Update the canary to the upgraded floors and the 3.15 default — done 2026-12-12
 
 ## M-0007 Later (0/4)
 
