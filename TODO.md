@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 51 tasks · 23 done · 0 doing · 8 blocked
+> 53 tasks · 24 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -9,11 +9,11 @@
 - [x] T-0004 Find out why Windows CI takes ten times Linux's time — done 2026-12-02, cba7e21
 - [x] T-0024 Share one default generation across the CLI suite's read-only tests — done 2026-12-01, 5af9931
 
-## M-0002 Windows native: the first real project's untried paths (2/3)
+## M-0002 Windows native: the first real project's untried paths (3/3)
 
 - [x] T-0005 Walk the setup's untried parts on Windows native — done 2026-12-12, cf53e4b
 - [x] T-0006 DebugMCP on Windows native — done 2026-12-01, a1d4bbe
-- [ ] T-0034 Keep copier's questions to one terminal line
+- [x] T-0034 Keep copier's questions to one terminal line — done 2026-12-12
 
 ## M-0003 Brownfield adoption: what issue #1's web app shows (0/3)
 
@@ -35,12 +35,14 @@
 - [ ] T-0014 Seed python-template-cli-stdlib
 - [ ] T-0015 Review whether the base's _external_data defaults earn their place
 
-## M-0006 Releases and updates (phase 8's rest; ask first) (0/4)
+## M-0006 Releases and updates (phase 8's rest; ask first) (0/6)
 
 - [ ] T-0016 Cut v0.1.0 in both template repos — blocked: D5 is open: stay untagged until the canary settles; the author decides when.
 - [ ] T-0017 Per-release update notes — waiting on T-0016
 - [ ] T-0018 Run the setup helper piped from the web, at a tag — waiting on T-0016
 - [ ] T-0019 Automate the dependency floors' updates
+- [ ] T-0044 Raise every dependency floor and lock in both template repos to the latest releases
+- [ ] T-0045 Decide whether Python 3.15 becomes the default python_version — waiting on T-0044
 
 ## M-0007 Later (0/4)
 
@@ -65,7 +67,7 @@
 
 - [x] T-0001 Move the three repos' work from TODO.md into tp — done 2026-11-22
 - [x] ~~T-0035 Ship the 75%-of-physical-cores xdist hook to generated projects, switched off~~ — cancelled
-- [ ] T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37 — waiting on T-0035
+- [x] ~~T-0036 Time the 75% xdist hook in the CLI suite against -n auto's 1m37~~ — cancelled
 - [ ] T-0037 Port the canary's weather command to CliError
 - [x] T-0040 Update the canary to pick up the validated-argument recipe fix — done 2026-12-12, 54ef790
 - [x] T-0041 Tell the agent the hooks are off when Claude starts outside the repo root — done 2026-12-12
