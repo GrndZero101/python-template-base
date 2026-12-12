@@ -8,7 +8,7 @@
 # There is no [build-system], so uv installs nothing of the project's own and a package under src/
 # does not import. With the first package, add one, then `uv sync`:
 #     [build-system]
-#     requires = ["uv_build>=0.13.0,<0.14.0"]
+#     requires = ["uv_build>=0.13.15,<0.14.0"]
 #     build-backend = "uv_build"
 # It is left out because, with no package to build, it fails `uv sync`.
 [project]
@@ -23,10 +23,10 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "debugpy>=1.8.21",
-    "pytest>=9.1.1",
+    "debugpy>=1.8.22",
+    "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "pytest-xdist[psutil]>=3.8.0",
+    "pytest-xdist[psutil]>=3.9.0",
 ]
 
 # ruff's rules live in ruff-base.toml. Add only `extend-*` keys here: a `select` or
