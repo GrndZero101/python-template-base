@@ -15,3 +15,5 @@ board_file = "TODO.md"
 board_notes = "none"
 # The root has its own Stop gate, and tp's Stop hook is not registered: work here is interactive.
 max_stop_blocks = 0
+# The taskplan skill lives in ~/.claude/skills, shared by every repo, not in this repo's .claude/.
+claude_skill_scope = "user"
