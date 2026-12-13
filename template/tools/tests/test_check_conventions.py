@@ -430,6 +430,31 @@ EXEMPTIONS = {
                 typer.echo(f"request failed: {exc}", err=True)
                 raise typer.Exit(1) from exc
     """,
+    "exit after logger.exception, which logs what it caught": """
+        import logging
+        import sys
+
+        logger = logging.getLogger(__name__)
+
+        def read(path):
+            try:
+                return path.read_text(encoding="utf-8")
+            except OSError as exc:
+                logger.exception("could not read %s", path)
+                raise SystemExit(1) from exc
+    """,
+    "exit after logger.exception from an unbound handler": """
+        import logging
+
+        logger = logging.getLogger(__name__)
+
+        def read(path):
+            try:
+                return path.read_text(encoding="utf-8")
+            except OSError:
+                logger.exception("could not read %s", path)
+                raise SystemExit(1)
+    """,
     "exit on Ctrl-C": """
         import typer
 
