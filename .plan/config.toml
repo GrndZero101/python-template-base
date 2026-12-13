@@ -17,3 +17,4 @@ board_notes = "none"
 max_stop_blocks = 0
 # The taskplan skill lives in ~/.claude/skills, shared by every repo, not in this repo's .claude/.
 claude_skill_scope = "user"
+features = ["status-since"]
