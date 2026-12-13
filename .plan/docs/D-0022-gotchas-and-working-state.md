@@ -30,6 +30,10 @@ ADRs D-0001 on.
   hooks and skills load from the session's project. Rehearse an update on a scratch clone
   (`_src_path` edited, `copier update --trust --defaults --vcs-ref <branch>`); it predicts the real
   one exactly.
+- **The base's canary**: `GrndZero101/python-canary-base`, public, generated 2026-12-13 (T-0013)
+  from the base alone at `4a7faeb`, `python_version` 3.15 (D26), `ci: github`. No package and no
+  `[build-system]`; its content is `scripts/pypi_latest.py`, from the uv-script skill's first spec
+  run. Same rule: drive it from a session started in its own directory.
 - **gdt**: the first real project, on Windows native. Its field reports are in gdt's memory,
   `template-findings.md`; findings 1–21 are acted on. Findings come back as template fixes made from
   a session here, never as edits to gdt's base-owned files.
