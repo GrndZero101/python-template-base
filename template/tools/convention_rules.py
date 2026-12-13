@@ -497,13 +497,30 @@ def _raises_exit(node: ast.AST) -> TypeGuard[ast.Raise]:
     return _called_name(raised) in EXIT_EXCEPTIONS
 
 
+def _logs_exception(handler: ast.ExceptHandler) -> bool:
+    """Return whether the handler calls `<logger>.exception(...)` as a statement.
+
+    Under stdlib logging and loguru alike, that logs the exception being handled with its
+    traceback, so it needs no name: TRY401 rejects passing it again.
+    """
+    for node in ast.walk(handler):
+        if not isinstance(node, ast.Expr) or not isinstance(node.value, ast.Call):
+            continue
+        func = node.value.func
+        if isinstance(func, ast.Attribute) and func.attr == "exception":
+            return True
+    return False
+
+
 def _reports(handler: ast.ExceptHandler) -> bool:
     """Return whether the handler passes on the exception it caught, whole.
 
-    `f"{exc}"`, `str(exc)` and `logger.opt(exception=exc)` count; `from exc` does not, since
-    nothing prints an exit's cause, and nor does `exc.request`, which reports a part and drops
-    the reason.
+    `f"{exc}"`, `str(exc)`, `logger.opt(exception=exc)` and a `logger.exception(...)` call count;
+    `from exc` does not, since nothing prints an exit's cause, and nor does `exc.request`, which
+    reports a part and drops the reason.
     """
+    if _logs_exception(handler):
+        return True
     if handler.name is None:
         return False
     hidden: set[int] = set()  # ids of uses that do not carry the exception anywhere visible
@@ -544,7 +561,8 @@ def exit_hits(tree: ast.Module) -> list[Hit]:
             "user sees no reason and `-v` shows nothing. Bind it (`except ... as exc`), put the "
             "whole of it in the stderr message (`{exc}`) and log it with the exception attached "
             '(`logger.opt(exception=exc).debug("...")` under loguru, '
-            '`logger.debug("...", exc_info=exc)` under stdlib logging) before exiting.'
+            '`logger.debug("...", exc_info=exc)` under stdlib logging) before exiting, or call '
+            '`logger.exception("...")`, which logs it whole.'
         )
         exits = [node for node in ast.walk(handler) if _raises_exit(node)]
         for exit_raise in exits:

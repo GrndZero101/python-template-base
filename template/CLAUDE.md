@@ -50,7 +50,9 @@ Every rule here exists so a human can stop the program and inspect it.
 - Never swallow an exception. `raise ... from e`, or `logger.exception(...)` — never
   `raise ... from None`, which discards the cause just as surely. That includes an exit:
   `raise SystemExit(1) from e` on its own still swallows `e`, because nothing prints an exit's
-  cause. Name `e` in the error message and log it too.
+  cause. Name `e` in the message of what you raise or report. To log it, call
+  `logger.exception("...")` in the `except`: it attaches `e` and its traceback, so pass it nothing
+  more (`TRY401`), and `logger.error` there fails `TRY400`.
   *Why: a bare `except: pass` destroys the traceback that tells you where it started.*
 - Diagnostics go to a configured logger writing to **stderr**; data goes out with
   `sys.stdout.write`. Never `print`, not even in a `__main__` block. Stdlib `logging` by default;
@@ -69,12 +71,14 @@ Every rule here exists so a human can stop the program and inspect it.
 - Full type annotations on every public signature.
 - **Google docstrings with sections.** A public function documents its parameters in `Args:`, its
   return value in `Returns:` (even after a "Return ..." summary), a generator's items in `Yields:`,
-  and each exception it raises in `Raises:`. Private `_helpers` and tests may stay one line. A typer
+  and each exception it raises in `Raises:`. Private `_helpers` and tests may stay one line, unless
+  they raise: `DOC501` checks every function, so a helper lists what it raises in `Raises:`. A typer
   command is exempt: its docstring is its `--help`, and its parameters are documented by `help=`;
   one that raises takes `# noqa: DOC501` after its closing quotes.
   *Why: a doc generator renders sections as tables, and `Raises:` tells a caller what to catch
   without reading the body.*
-- Errors name the fix: `raise ValueError(f"expected .json, got {path.suffix}; pass a JSON file")`.
+- Errors name the fix, with the message built first, since `EM` rejects an f-string in a raise:
+  `msg = f"expected .json, got {path.suffix}; pass a JSON file"`, then `raise ValueError(msg)`.
 - Tests are deterministic: seed randomness, freeze time, no network.
 
 ## Portability
@@ -117,6 +121,7 @@ which rest on your own discipline.
 | No `getattr`/`setattr`/`delattr` with a computed name | `tools/check_conventions.py` `dynamic-attribute` |
 | A module defining `main` has an `if __name__ == "__main__":` block | `tools/check_conventions.py` `missing-main-guard` |
 | An exit from an `except` reports what it caught | `tools/check_conventions.py` `silent-exit` |
+| An error's message built before the raise; `logger.exception` in an `except`, not handed `e` | `EM` `TRY400` `TRY401` |
 | No `__all__` outside `__init__.py` listing only imports | `tools/check_conventions.py` `imported-all` |
 | Full annotations on public signatures | `ANN` + `ty` |
 | Docstrings on public functions/classes, Google style | ruff `D`, under `convention = "google"`, and `D401` |
