@@ -388,6 +388,24 @@ def test_extra_env_reaches_the_subprocess_without_replacing_the_rest(tmp_path: P
     assert result.output == "concise True"
 
 
+def test_output_is_decoded_as_utf8_whatever_the_locale(tmp_path: Path) -> None:
+    """ruff draws with box characters whose UTF-8 holds 0x81, which cp1252 cannot decode.
+
+    Windows' locale encoding is cp1252, so a runner relying on it loses the output. Python 3.15
+    defaults to UTF-8 mode (PEP 686), so only an older interpreter on Windows can fail this.
+    """
+    text = "━ Ё"
+    script = f"import sys; sys.stdout.buffer.write({text.encode()!r})"
+    result = run_subprocess([sys.executable, "-c", script], tmp_path)
+    assert result.output == text
+
+
+def test_undecodable_output_is_replaced_not_lost(tmp_path: Path) -> None:
+    script = r"import sys; sys.stdout.buffer.write(b'ok \xff')"
+    result = run_subprocess([sys.executable, "-c", script], tmp_path)
+    assert result.output == "ok �"
+
+
 def test_scan_finds_markers_in_tracked_and_untracked_files(tmp_path: Path) -> None:
     if shutil.which("git") is None:
         pytest.skip("git is not installed")

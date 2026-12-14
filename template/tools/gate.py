@@ -101,7 +101,9 @@ def run_subprocess(
     """Execute `command` in `cwd` and capture its combined output.
 
     The default runner. Injected as a parameter everywhere else so tests never shell out.
-    `extra_env` is laid over the inherited environment rather than replacing it.
+    `extra_env` is laid over the inherited environment rather than replacing it. Output is
+    decoded as UTF-8 whatever the locale, since Windows' default (cp1252) cannot read all of
+    ruff's; a byte that is not UTF-8 becomes U+FFFD rather than losing the whole output.
 
     Args:
         command: The executable and its arguments.
@@ -118,7 +120,8 @@ def run_subprocess(
             cwd=cwd,
             env=env,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
     except OSError as exc:

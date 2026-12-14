@@ -65,5 +65,5 @@ def test_the_script_runs_on_its_header_alone() -> None:
     prove this.
     """
     command = ["uv", "run", "--exact", str(SCRIPT), "--help"]
-    completed = subprocess.run(command, capture_output=True, text=True, check=False)  # noqa: S603
+    completed = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)  # noqa: S603
     assert completed.returncode == 0, completed.stderr

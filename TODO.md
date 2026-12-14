@@ -1,6 +1,6 @@
 # Plan board — python-template-base
 
-> 57 tasks · 30 done · 0 doing · 8 blocked
+> 59 tasks · 31 done · 0 doing · 8 blocked
 
 ## M-0001 Faster suites for local loops (4/4) — done
 
@@ -66,6 +66,10 @@
 - [x] T-0031 Google docstrings with required sections, in both templates — done 2026-12-02, 7acf019
 - [x] T-0032 Update the canary and write the docstring migration recipe — done 2026-12-02, bc2b474
 - [ ] T-0033 A copyable reference for a command that writes: dry-run, --yes, plan, report — blocked: Waiting for the author to bring gdt's write-flow module as the model (deferred 2026-12-01).
+
+## M-0009 Inbox (1/1)
+
+- [x] T-0050 Decode the gate's subprocess output as UTF-8, so a Windows run shows its findings — done 2026-12-14
 
 ## Other tasks
 
